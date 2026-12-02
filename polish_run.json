@@ -1,0 +1,74 @@
+{
+  "model": "gemma4:e2b",
+  "stage": "polish",
+  "landmarks": 8,
+  "items": [
+    {
+      "name": "郑州西亚斯学院主教学楼群",
+      "name_zh": "主教学楼群",
+      "lat": 34.405,
+      "lng": 113.745,
+      "category": "campus",
+      "description": "这是学生日常学习和行政管理的核心区域，是学术活动的主要中心。"
+    },
+    {
+      "name": "大学食堂A区",
+      "name_zh": "大学食堂A区",
+      "lat": 34.395,
+      "lng": 113.735,
+      "category": "food",
+      "description": "提供多样化的餐饮服务，满足学生在校期间的日常营养需求。"
+    },
+    {
+      "name": "校园步行街",
+      "name_zh": "校园步行街",
+      "lat": 34.398,
+      "lng": 113.742,
+      "category": "campus",
+      "description": "连接主要教学点与生活设施的通道，方便学生进行日常通勤和社交交流。"
+    },
+    {
+      "name": "周边城市公交枢纽站",
+      "name_zh": "周边城市公交枢纽站",
+      "lat": 34.401,
+      "lng": 113.65,
+      "category": "transport",
+      "description": "为学生提供便捷的公共交通接驳，便于前往周边地区或实习地点。"
+    },
+    {
+      "name": "黄河边风景区入口",
+      "name_zh": "黄河边风景区入口",
+      "lat": 34.45,
+      "lng": 113.7,
+      "category": "scenery",
+      "description": "提供放松身心的环境，适合学生在课余时间进行户外活动和休闲散步。"
+    },
+    {
+      "name": "校外文化中心A馆",
+      "name_zh": "校外文化中心A馆",
+      "lat": 34.38,
+      "lng": 113.72,
+      "category": "culture",
+      "description": "举办各类学术讲座和文化活动，丰富学生的知识面和艺术体验。"
+    },
+    {
+      "name": "学生会活动广场",
+      "name_zh": "学生会活动广场",
+      "lat": 34.396,
+      "lng": 113.74,
+      "category": "campus",
+      "description": "作为学生组织和集体活动的聚集地，是交流、策划及日常事务处理的重要场所。"
+    },
+    {
+      "name": "周边城市地铁站B站",
+      "name_zh": "周边城市地铁站B站",
+      "lat": 34.355,
+      "lng": 113.68,
+      "category": "transport",
+      "description": "方便学生快速往返于学校与城市其他区域，提高出行效率。"
+    }
+  ],
+  "eval_tokens": 734,
+  "tok_s": 22.3,
+  "raw_output": "[\n  {\n    \"name\": \"郑州西亚斯学院主教学楼群\",\n    \"name_zh\": \"主教学楼群\",\n    \"lat\": 34.405,\n    \"lng\": 113.745,\n    \"category\": \"campus\",\n    \"description\": \"这是学生日常学习和行政管理的核心区域，是学术活动的主要中心。\"\n  },\n  {\n    \"name\": \"大学食堂A区\",\n    \"name_zh\": \"大学食堂A区\",\n    \"lat\": 34.395,\n    \"lng\": 113.735,\n    \"category\": \"food\",\n    \"description\": \"提供多样化的餐饮服务，满足学生在校期间的日常营养需求。\"\n  },\n  {\n    \"name\": \"校园步行街\",\n    \"name_zh\": \"校园步行街\",\n    \"lat\": 34.398,\n    \"lng\": 113.742,\n    \"category\": \"campus\",\n    \"description\": \"连接主要教学点与生活设施的通道，方便学生进行日常通勤和社交交流。\"\n  },\n  {\n    \"name\": \"周边城市公交枢纽站\",\n    \"name_zh\": \"周边城市公交枢纽站\",\n    \"lat\": 34.401,\n    \"lng\": 113.650,\n    \"category\": \"transport\",\n    \"description\": \"为学生提供便捷的公共交通接驳，便于前往周边地区或实习地点。\"\n  },\n  {\n    \"name\": \"黄河边风景区入口\",\n    \"name_zh\": \"黄河边风景区入口\",\n    \"lat\": 34.450,\n    \"lng\": 113.700,\n    \"category\": \"scenery\",\n    \"description\": \"提供放松身心的环境，适合学生在课余时间进行户外活动和休闲散步。\"\n  },\n  {\n    \"name\": \"校外文化中心A馆\",\n    \"name_zh\": \"校外文化中心A馆\",\n    \"lat\": 34.380,\n    \"lng\": 113.720,\n    \"category\": \"culture\",\n    \"description\": \"举办各类学术讲座和文化活动，丰富学生的知识面和艺术体验。\"\n  },\n  {\n    \"name\": \"学生会活动广场\",\n    \"name_zh\": \"学生会活动广场\",\n    \"lat\": 34.396,\n    \"lng\": 113.740,\n    \"category\": \"campus\",\n    \"description\": \"作为学生组织和集体活动的聚集地，是交流、策划及日常事务处理的重要场所。\"\n  },\n  {\n    \"name\": \"周边城市地铁站B站\",\n    \"name_zh\": \"周边城市地铁站B站\",\n    \"lat\": 34.355,\n    \"lng\": 113.680,\n    \"category\": \"transport\",\n    \"description\": \"方便学生快速往返于学校与城市其他区域，提高出行效率。\"\n  }\n]"
+}

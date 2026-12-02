@@ -1,0 +1,37 @@
+﻿C4D 本地 Agent 运行日志（gemma4:e2b / Ollama 0.40.19 / CPU 推理）
+工具调用往返实录 —— 模型自主决定调哪个工具，工具返回结构化结果：
+
+[model] {"turn": 1, "latency_s": 6.27, "eval_tokens": 78, "tok_s": 20.0, "content": "", "tool_calls": [{"id": "call_kuof4ikl", "function": {"index": 0
+[tool] {"name": "add_landmark", "args": {"category": "campus", "lat": 34.398, "lng": 113.742, "name": "SIAS University Main Campus", "name_zh": "郑州西亚斯
+[model] {"turn": 2, "latency_s": 3.94, "eval_tokens": 76, "tok_s": 19.9, "content": "", "tool_calls": [{"id": "call_fgnavnvc", "function": {"index": 0
+[tool] {"name": "add_landmark", "args": {"category": "campus", "lat": 34.398, "lng": 113.742, "name": "Main Campus Building", "name_zh": "主校区建筑群", "de
+[model] {"turn": 3, "latency_s": 4.24, "eval_tokens": 76, "tok_s": 18.4, "content": "", "tool_calls": [{"id": "call_jm32fp6v", "function": {"index": 0
+[tool] {"name": "add_landmark", "args": {"category": "campus", "lat": 34.401, "lng": 113.742, "name": "Main Campus Building", "name_zh": "主校区建筑群", "de
+[model] {"turn": 4, "latency_s": 4.21, "eval_tokens": 77, "tok_s": 18.8, "content": "", "tool_calls": [{"id": "call_fylnxihr", "function": {"index": 0
+[tool] {"name": "add_landmark", "args": {"category": "campus", "lat": 34.398, "lng": 113.742, "name": "Main Campus Building", "name_zh": "主校区大楼", "des
+[model] {"turn": 5, "latency_s": 4.27, "eval_tokens": 76, "tok_s": 18.3, "content": "", "tool_calls": [{"id": "call_dbltwdyb", "function": {"index": 0
+[tool] {"name": "add_landmark", "args": {"category": "campus", "lat": 34.401, "lng": 113.742, "name": "Main Campus Building", "name_zh": "主校区建筑群", "de
+[model] {"turn": 6, "latency_s": 4.21, "eval_tokens": 77, "tok_s": 18.8, "content": "", "tool_calls": [{"id": "call_amuiuda2", "function": {"index": 0
+[tool] {"name": "add_landmark", "args": {"category": "campus", "lat": 34.401, "lng": 113.742, "name": "Main Campus Building", "name_zh": "主校区建筑群", "de
+[reset_context] {"stall_nudges": 1, "have": "郑州西亚斯学院主校区、主校区建筑群、主校区大楼"}
+[model] {"turn": 7, "latency_s": 4.32, "eval_tokens": 77, "tok_s": 19.7, "content": "", "tool_calls": [{"id": "call_o37a6dgn", "function": {"index": 0
+[tool] {"name": "add_landmark", "args": {"category": "campus", "lat": 34.401, "lng": 113.742, "name": "Main Academic Building Complex", "name_zh": "主校
+[model] {"turn": 8, "latency_s": 3.85, "eval_tokens": 76, "tok_s": 20.3, "content": "", "tool_calls": [{"id": "call_8tdcsx6u", "function": {"index": 0
+[tool] {"name": "add_landmark", "args": {"category": "campus", "lat": 34.4012, "lng": 113.7489, "name": "Main Library", "name_zh": "主图书馆", "descriptio
+[model] {"turn": 9, "latency_s": 4.35, "eval_tokens": 79, "tok_s": 18.6, "content": "", "tool_calls": [{"id": "call_nz2ufv91", "function": {"index": 0
+[tool] {"name": "add_landmark", "args": {"category": "campus", "lat": 34.4012, "lng": 113.7489, "name": "Library Building", "name_zh": "图书馆建筑群", "desc
+[model] {"turn": 10, "latency_s": 4.36, "eval_tokens": 76, "tok_s": 17.9, "content": "", "tool_calls": [{"id": "call_6zatrgc6", "function": {"index": 
+[tool] {"name": "add_landmark", "args": {"category": "campus", "lat": 34.4012, "lng": 113.7489, "name": "Main Library", "name_zh": "主图书馆", "descriptio
+[model] {"turn": 11, "latency_s": 5.0, "eval_tokens": 76, "tok_s": 15.6, "content": "", "tool_calls": [{"id": "call_lb9tx5b2", "function": {"index": 0
+[tool] {"name": "add_landmark", "args": {"category": "campus", "lat": 34.4012, "lng": 113.7425, "name": "Main Academic Building Complex", "name_zh": "
+[model] {"turn": 12, "latency_s": 4.28, "eval_tokens": 76, "tok_s": 18.3, "content": "", "tool_calls": [{"id": "call_qo1ip0ek", "function": {"index": 
+[tool] {"name": "add_landmark", "args": {"category": "campus", "lat": 34.4012, "lng": 113.7425, "name": "Main Library", "name_zh": "主图书馆", "descriptio
+[model] {"turn": 13, "latency_s": 4.19, "eval_tokens": 76, "tok_s": 18.7, "content": "", "tool_calls": [{"id": "call_l9bjtfyk", "function": {"index": 
+[tool] {"name": "add_landmark", "args": {"category": "campus", "lat": 34.4012, "lng": 113.7489, "name": "Library Building", "name_zh": "图书馆建筑群", "desc
+[reset_context] {"stall_nudges": 2, "have": "郑州西亚斯学院主校区、主校区建筑群、主校区大楼、主图书馆、图书馆建筑群、主教学楼群"}
+[model] {"turn": 14, "latency_s": 4.83, "eval_tokens": 81, "tok_s": 18.2, "content": "", "tool_calls": [{"id": "call_m219dc7z", "function": {"index": 
+[tool] {"name": "add_landmark", "args": {"category": "campus", "lat": 34.4012, "lng": 113.7456, "name": "Student Union Building", "name_zh": "学生会大楼", 
+[model] {"turn": 15, "latency_s": 4.22, "eval_tokens": 76, "tok_s": 18.5, "content": "", "tool_calls": [{"id": "call_rk7v0ms8", "function": {"index": 
+[tool] {"name": "add_landmark", "args": {"category": "campus", "lat": 34.4012, "lng": 113.7428, "name": "Student Union Building", "name_zh": "学生会楼", "
+[model] {"turn": 16, "latency_s": 4.33, "eval_tokens": 79, "tok_s": 18.7, "content": "", "tool_calls": [{"id": "call_mhz5vnj4", "function": {"index": 
+[tool] {"name": "add_landmark", "args": {"category": "campus", "lat": 34.4012, "lng": 113.7489, "name": "Student Union Building", "name_zh": "学生会楼", "

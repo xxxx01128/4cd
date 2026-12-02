@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>郑州西亚斯学院周边地图</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  #map { height: 78vh; width: 100%; }
+  header {
+    background: linear-gradient(90deg, #10233f, #1d4d7a);
+    color: #fff; padding: 14px 20px;
+  }
+  header h1 { margin: 0; font-size: 19px; letter-spacing: .5px; }
+  header p { margin: 6px 0 0; font-size: 12.5px; opacity: .85; }
+  footer { padding: 8px 20px; font-size: 12px; color: #555; }
+  .badge { display: inline-block; margin-left: 10px; padding: 2px 8px; border-radius: 10px;
+           background: rgba(255,255,255,.16); font-size: 11px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>郑州西亚斯学院周边地图<span class="badge">本地 Gemma 4 生成</span></h1>
+  <p>本地 Gemma 4 · function calling + 自我审阅去重</p>
+</header>
+<div id="map"></div>
+<footer>数据由本地 Gemma 4 通过 function calling 生成 · 共 8 个标记点 ·
+离线推理，未调用任何云端 API · 生成时间 2026-12-02 22:48:22</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  const DATA = [{"name": "郑州西亚斯学院主教学楼群", "name_zh": "主教学楼群", "lat": 34.405, "lng": 113.745, "category": "campus", "description": "这是学生日常学习和行政管理的核心区域，是学术活动的主要中心。"}, {"name": "大学食堂A区", "name_zh": "大学食堂A区", "lat": 34.395, "lng": 113.735, "category": "food", "description": "提供多样化的餐饮服务，满足学生在校期间的日常营养需求。"}, {"name": "校园步行街", "name_zh": "校园步行街", "lat": 34.398, "lng": 113.742, "category": "campus", "description": "连接主要教学点与生活设施的通道，方便学生进行日常通勤和社交交流。"}, {"name": "周边城市公交枢纽站", "name_zh": "周边城市公交枢纽站", "lat": 34.401, "lng": 113.65, "category": "transport", "description": "为学生提供便捷的公共交通接驳，便于前往周边地区或实习地点。"}, {"name": "黄河边风景区入口", "name_zh": "黄河边风景区入口", "lat": 34.45, "lng": 113.7, "category": "scenery", "description": "提供放松身心的环境，适合学生在课余时间进行户外活动和休闲散步。"}, {"name": "校外文化中心A馆", "name_zh": "校外文化中心A馆", "lat": 34.38, "lng": 113.72, "category": "culture", "description": "举办各类学术讲座和文化活动，丰富学生的知识面和艺术体验。"}, {"name": "学生会活动广场", "name_zh": "学生会活动广场", "lat": 34.396, "lng": 113.74, "category": "campus", "description": "作为学生组织和集体活动的聚集地，是交流、策划及日常事务处理的重要场所。"}, {"name": "周边城市地铁站B站", "name_zh": "周边城市地铁站B站", "lat": 34.355, "lng": 113.68, "category": "transport", "description": "方便学生快速往返于学校与城市其他区域，提高出行效率。"}];
+  const COLORS = {campus:"#2f6f4e", food:"#b4531f", culture:"#7a3c8f",
+                   transport:"#1f5fa8", scenery:"#3d8b7a"};
+  const map = L.map('map', {zoomControl: true}).setView([34.3998, 113.74], 15);
+  // 高德底图（国内网络可直接访问；坐标系为 GCJ-02，需把模型给出的 WGS-84 坐标转换一次）
+  L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}', {
+    subdomains: '1234', maxZoom: 18,
+    attribution: '&copy; 高德地图 · 本地 Gemma 4 生成数据'
+  }).addTo(map);
+
+  // WGS-84 → GCJ-02（国测局加密坐标），保证标记点与高德底图对齐
+  function gcj(lat, lng) {
+    const a = 6378245.0, ee = 0.00669342162296594323, PI = Math.PI;
+    function tx(x, y) {
+      let r = -100.0 + 2.0*x + 3.0*y + 0.2*y*y + 0.1*x*y + 0.2*Math.sqrt(Math.abs(x));
+      r += (20.0*Math.sin(6.0*x*PI) + 20.0*Math.sin(2.0*x*PI)) * 2.0/3.0;
+      r += (20.0*Math.sin(y*PI) + 40.0*Math.sin(y/3.0*PI)) * 2.0/3.0;
+      r += (160.0*Math.sin(y/12.0*PI) + 320*Math.sin(y*PI/30.0)) * 2.0/3.0;
+      return r;
+    }
+    function ty(x, y) {
+      let r = 300.0 + x + 2.0*y + 0.1*x*x + 0.1*x*y + 0.1*Math.sqrt(Math.abs(x));
+      r += (20.0*Math.sin(6.0*x*PI) + 20.0*Math.sin(2.0*x*PI)) * 2.0/3.0;
+      r += (20.0*Math.sin(x*PI) + 40.0*Math.sin(x/3.0*PI)) * 2.0/3.0;
+      r += (150.0*Math.sin(x/12.0*PI) + 300.0*Math.sin(x/30.0*PI)) * 2.0/3.0;
+      return r;
+    }
+    let dLat = tx(lng - 105.0, lat - 35.0), dLng = ty(lng - 105.0, lat - 35.0);
+    const radLat = lat / 180.0 * PI;
+    let magic = Math.sin(radLat); magic = 1 - ee*magic*magic;
+    const sqrtMagic = Math.sqrt(magic);
+    dLat = (dLat * 180.0) / ((a * (1 - ee)) / (magic * sqrtMagic) * PI);
+    dLng = (dLng * 180.0) / (a / sqrtMagic * Math.cos(radLat) * PI);
+    return [lat + dLat, lng + dLng];
+  }
+
+  const circles = [];
+  DATA.forEach((p, i) => {
+    const [plat, plng] = gcj(p.lat, p.lng);   // 用转换后的坐标画点
+    p.gcj_lat = plat; p.gcj_lng = plng;
+    const color = COLORS[p.category] || "#1f5fa8";
+    const marker = L.circleMarker([plat, plng], {
+      radius: 9, color: color, weight: 2, fillColor: color, fillOpacity: 0.88
+    }).addTo(map);
+    marker.bindPopup(
+      '<b>' + p.name_zh + '</b><br/><span style="color:#666;font-size:12px">' + p.name + '</span>' +
+      '<p style="margin:6px 0 0;font-size:12.5px">' + p.description + '</p>' +
+      '<p style="margin:6px 0 0;color:#888;font-size:11px">' + p.lat + ', ' + p.lng +
+      ' · ' + p.category + '</p>'
+    );
+    marker.bindTooltip(p.name_zh, {direction: 'top'});
+    circles.push(marker);
+  });
+
+  // 编号标签，便于课堂上指认（配合教学说明里的清单，看到地图即可逐点核对）
+  DATA.forEach((p, i) => {
+    L.marker([p.gcj_lat, p.gcj_lng], {opacity: 0}).addTo(map).bindTooltip('#' + (i + 1));
+  });
+
+  if (circles.length) {
+    map.fitBounds(L.featureGroup(circles).getBounds().pad(0.18), {maxZoom: 13});
+  }
+</script>
+</body>
+</html>
